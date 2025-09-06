@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KFA Hospitality</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    @font-face {
+      font-family: 'Resist Mono';
+      src: url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap');
+      font-weight: normal;
+      font-style: normal;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background-color: #fdf8fb;
+      height: 100vh;
+      overflow: hidden;
+      transition: background-color 1s ease;
+    }
+
+    /* Loading Screen Styles */
+    #loading-screen {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background-color: #fdf8fb;
+      z-index: 1000;
+      transition: opacity 1s ease, visibility 1s ease;
+    }
+
+    .loading-container {
+      text-align: center;
+      width: 100%;
+      max-width: 800px;
+      padding: 2rem;
+    }
+
+    svg {
+      width: 100%;
+      height: auto;
+    }
+
+    /* Main Title */
+    .logo {
+      fill: transparent;
+      stroke: #5a0d3b;
+      stroke-width: 1.6;
+      stroke-dasharray: 1000;
+      stroke-dashoffset: 1000;
+      animation: drawTitle 5s ease-in-out forwards;
+      font-family: 'Share Tech Mono', monospace;
+    }
+
+    /* Tagline */
+    .tagline {
+      fill: transparent;
+      stroke: #4d8b61;
+      stroke-width: 1.2;
+      stroke-dasharray: 1000;
+      stroke-dashoffset: 1000;
+      animation: drawTagline 3.5s ease-in-out forwards;
+      animation-delay: 1.5s;
+      font-family: 'Montserrat', sans-serif;
+    }
+
+    @keyframes drawTitle {
+      to {
+        stroke-dashoffset: 0;
+        fill: #5a0d3b;
+      }
+    }
+
+    @keyframes drawTagline {
+      to {
+        stroke-dashoffset: 0;
+        fill: #4d8b61;
+      }
+    }
+
+    .fade-in {
+      opacity: 0;
+      animation: fadeIn 2s ease-in-out forwards;
+      animation-delay: 4s;
+    }
+
+    @keyframes fadeIn {
+      to {
+        opacity: 1;
+      }
+    }
+
+    .ornament {
+      width: 120px;
+      height: 1px;
+      background: rgba(90, 13, 59, 0.2);
+      margin: 2rem auto;
+    }
+
+    .copyright {
+      font-size: 0.75rem;
+      letter-spacing: 1px;
+      margin-top: 2rem;
+      opacity: 0.6;
+      font-weight: 300;
+    }
+
+    /* Main Website Styles */
+    #main-website {
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 1.5s ease, visibility 1.5s ease;
+      height: 100vh;
+      overflow-y: auto;
+    }
+
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.5rem 5%;
+      background-color: rgba(255, 255, 255, 0.95);
+      box-shadow: 0 2px 15px rgba(90, 13, 59, 0.1);
+      position: fixed;
+      width: 100%;
+      top: 0;
+      z-index: 100;
+    }
+
+    .navbar-logo {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 1.8rem;
+      color: #5a0d3b;
+      font-weight: 600;
+    }
+
+    .nav-links {
+      display: flex;
+      list-style: none;
+    }
+
+    .nav-links li {
+      margin-left: 2.5rem;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: #333;
+      font-weight: 500;
+      transition: color 0.3s;
+    }
+
+    .nav-links a:hover {
+      color: #5a0d3b;
+    }
+
+    .hero {
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 0 5%;
+      background: linear-gradient(rgba(253, 248, 251, 0.9), rgba(253, 248, 251, 0.7)), url('https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80') no-repeat center center/cover;
+    }
+
+    .hero h1 {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 3.5rem;
+      color: #5a0d3b;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero p {
+      font-size: 1.2rem;
+      color: #4d8b61;
+      max-width: 700px;
+      margin-bottom: 2rem;
+    }
+
+    .btn {
+      padding: 1rem 2.5rem;
+      background-color: #5a0d3b;
+      color: white;
+      border: none;
+      border-radius: 30px;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.3s;
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .btn:hover {
+      background-color: #4d8b61;
+      transform: translateY(-3px);
+      box-shadow: 0 5px 15px rgba(90, 13, 59, 0.2);
+    }
+
+    .section {
+      padding: 5rem 5%;
+    }
+
+    .section-title {
+      text-align: center;
+      font-family: 'Share Tech Mono', monospace;
+      color: #5a0d3b;
+      margin-bottom: 3rem;
+      font-size: 2.2rem;
+    }
+
+    .services {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+    }
+
+    .service-card {
+      background: white;
+      padding: 2rem;
+      border-radius: 10px;
+      box-shadow: 0 5px 20px rgba(90, 13, 59, 0.1);
+      transition: transform 0.3s;
+    }
+
+    .service-card:hover {
+      transform: translateY(-10px);
+    }
+
+    .service-card h3 {
+      color: #5a0d3b;
+      margin-bottom: 1rem;
+    }
+
+    .service-card p {
+      color: #555;
+      line-height: 1.6;
+    }
+
+    footer {
+      background-color: #5a0d3b;
+      color: white;
+      padding: 3rem 5%;
+      text-align: center;
+    }
+
+    .footer-content {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .footer-logo {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 2rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .footer-links {
+      display: flex;
+      list-style: none;
+      margin-bottom: 2rem;
+    }
+
+    .footer-links li {
+      margin: 0 1rem;
+    }
+
+    .footer-links a {
+      color: white;
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+
+    .footer-links a:hover {
+      color: #4d8b61;
+    }
+
+    .copyright-main {
+      font-size: 0.9rem;
+      opacity: 0.8;
+    }
+
+    @media (max-width: 768px) {
+      .nav-links {
+        display: none;
+      }
+      
+      .hero h1 {
+        font-size: 2.5rem;
+      }
+      
+      .services {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Loading Screen -->
+  <div id="loading-screen">
+    <div class="loading-container">
+      <svg viewBox="0 0 800 150">
+        <text x="50%" y="50%" text-anchor="middle" font-size="65" class="logo">
+          KFA HOSPITALITY
+        </text>
+      </svg>
+
+      <svg viewBox="0 0 800 100">
+        <text x="50%" y="50%" text-anchor="middle" font-size="28" class="tagline">
+          COME TRAVEL WITH US
+        </text>
+      </svg>
+
+      <div class="ornament fade-in"></div>
+
+      <p class="copyright fade-in">© 2025 KFA HOSPITALITY. ALL RIGHTS RESERVED.</p>
+    </div>
+  </div>
+
+  <!-- Main Website Content (initially hidden) -->
+  <div id="main-website">
+    <nav class="navbar">
+      <div class="navbar-logo">KFA HOSPITALITY</div>
+      <ul class="nav-links">
+        <li><a href="#">Home</a></li>
+        <li><a href="#">Destinations</a></li>
+        <li><a href="#">Experiences</a></li>
+        <li><a href="#">About</a></li>
+        <li><a href="#">Contact</a></li>
+      </ul>
+    </nav>
+
+    <section class="hero">
+      <h1>EXPLORE THE EXTRAORDINARY</h1>
+      <p>Luxury travel experiences crafted with precision and passion. Discover hidden gems and create memories that last a lifetime.</p>
+      <a href="#" class="btn">Begin Your Journey</a>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title">OUR SERVICES</h2>
+      <div class="services">
+        <div class="service-card">
+          <h3>Luxury Accommodations</h3>
+          <p>Experience unparalleled comfort in our handpicked selection of luxury hotels and resorts around the world.</p>
+        </div>
+        <div class="service-card">
+          <h3>Guided Tours</h3>
+          <p>Explore destinations with expert guides who offer unique insights and access to exclusive locations.</p>
+        </div>
+        <div class="service-card">
+          <h3>Custom Itineraries</h3>
+          <p>Personalized travel plans designed around your preferences, interests, and dreams.</p>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div class="footer-content">
+        <div class="footer-logo">KFA HOSPITALITY</div>
+        <ul class="footer-links">
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Terms of Service</a></li>
+          <li><a href="#">Contact Us</a></li>
+          <li><a href="#">Careers</a></li>
+        </ul>
+        <p class="copyright-main">© 2025 KFA HOSPITALITY. ALL RIGHTS RESERVED.</p>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    // Wait for the loading animation to complete then transition to main website
+    setTimeout(function() {
+      const loadingScreen = document.getElementById('loading-screen');
+      const mainWebsite = document.getElementById('main-website');
+      
+      // Fade out loading screen
+      loadingScreen.style.opacity = '0';
+      loadingScreen.style.visibility = 'hidden';
+      
+      // Fade in main website
+      mainWebsite.style.opacity = '1';
+      mainWebsite.style.visibility = 'visible';
+      
+      // Change body background to white for main website
+      document.body.style.backgroundColor = '#fff';
+    }, 3000); // Match this with the animation duration
+  </script>
+</body>
+</html>
